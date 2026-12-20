@@ -1,0 +1,16 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*~
+
+# Old / scratch scripts (kept locally, not published)
+OLD/
+
+# Data and outputs live in the Zenodo deposit, not in this repo
+Manuscript_Data_Zenodo/
