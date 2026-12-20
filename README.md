@@ -103,6 +103,6 @@ Code: MIT. Data: CC BY 4.0 (see the Zenodo record).
 
 ## Contact
 
-Code and data: Judit Campdepadrós Barrios — Netherlands Institute for Neuroscience /
+Code and data: Judit Campdepadrós Barrios — j.campdepadros@nin.knaw.nl — Netherlands Institute for Neuroscience /
 University of Amsterdam.
 Corresponding author (manuscript): Valeria Gazzola — v.gazzola@nin.knaw.nl.
