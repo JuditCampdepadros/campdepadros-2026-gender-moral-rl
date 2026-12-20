@@ -1,4 +1,4 @@
-# Gender effects in reinforcement learning under moral conflict — analysis code
+# Gender and harm-representation effects in morally conflictual learning — analysis code
 
 Analysis code for Campdepadrós Barrios et al. (2026), *Gender and harm-representation effects 
 in morally conflictual learning are smaller than you'd think*. These scripts reproduce the 
@@ -52,17 +52,39 @@ Run from this folder; each script sources `config.R` itself.
 
 Steps 1–3, 6, and 7 are independent of one another; **step 5 must follow step 4.**
 
-### Regenerating the RL posteriors (optional)
+### Step 0 (optional): fitting the hierarchical-RL models
 
-`extract_phi.R` regenerates `derived/phi_*.rds` from the full model fits in
-`model_fits/`. Those fits are not deposited, so run this only if you have them
-locally; otherwise use the `phi_*.rds` files shipped in `derived/`.
+The RL model fitting sits upstream of the table above and is **computationally heavy**
+(hours, parallelised). The deposit ships the extracted posteriors
+(`derived/phi_*.rds`), so steps 1–3 run **without** re-fitting. To reproduce the fits
+from scratch:
+
+1. **Parse** the trial-level data into the per-participant structure the models expect:
+   - `parser_betweenData.R` reads `conflict_between_subs.csv` → `parsedData_JuditBetween.Rdata`
+   - `parser_mixedData.R` reads `conflict_within_subs.csv` → `parsedData_JuditMixed.Rdata`
+2. **Fit** (run from the terminal; each writes a `FIT_*.Rdata`):
+   - `MODEL_HIER_RL_M2OUT_6hyperSepUpdate_betweenSubsData.R` (Experiment 1)
+   - `MODEL_HIER_RL_M2OUT_2hyperSepUpdate_mixedData.R` (Experiment 2)
+3. **Extract** the group-level posteriors: `extract_phi.R` → `derived/phi_*.rds`.
+
+Notes:
+- Unlike the analysis scripts, the Step-0 scripts read their input CSV from the
+  **working directory** (not via `config.R`). The two trial-level CSVs live in the
+  deposit's `data/` — copy them next to these scripts, or run from `data/`.
+- The fitting uses a randomised seed and a hard-set core count (40); lower the cores
+  to suit your machine. MCMC quantities vary at the ~3rd decimal between runs.
+- These CSVs **cannot** be reconstructed from `both_datasets.csv`, which omits the
+  money/shock outcome columns the RL model needs.
 
 ## Repository contents
 
-- `config.R` — paths and output-folder helpers (sourced by every script).
+- `config.R` — paths and output-folder helpers (sourced by every analysis script).
 - `helper_functions.R` — shared statistical functions.
 - `rl_contrast_tools.R` — RL contrast / figure / table builders (used by step 2).
+- `parser_betweenData.R`, `parser_mixedData.R` — build the model inputs (Step 0).
+- `MODEL_HIER_RL_M2OUT_6hyperSepUpdate_betweenSubsData.R`,
+  `MODEL_HIER_RL_M2OUT_2hyperSepUpdate_mixedData.R` — the hierarchical-RL models (Step 0).
+- `extract_phi.R` — extracts `phi` from the full fits (Step 0).
 - Analysis scripts as listed in the table above.
 
 ## Notes
