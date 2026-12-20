@@ -1,8 +1,8 @@
 # Gender effects in reinforcement learning under moral conflict — analysis code
 
-Analysis code for Campdepadrós Barrios et al. (2026), *Gender effects in
-reinforcement learning under harm-based moral conflict*. These scripts reproduce
-the statistical results, supplementary tables, and figures from the processed data.
+Analysis code for Campdepadrós Barrios et al. (2026), *Gender and harm-representation effects 
+in morally conflictual learning are smaller than you'd think*. These scripts reproduce the 
+statistical results, supplementary tables, and figures from the processed data.
 
 ## Data
 
